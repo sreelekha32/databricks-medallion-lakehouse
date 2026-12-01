@@ -1,4 +1,3 @@
-# Databricks notebook source
 # Bronze layer: ingest raw Olist CSV files incrementally with Auto Loader.
 # Raw data is kept as-is (all columns as strings) plus ingestion metadata.
 import dlt

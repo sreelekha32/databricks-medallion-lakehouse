@@ -1,4 +1,3 @@
-# Databricks notebook source
 # Gold layer: star schema + business metrics, built from Silver.
 import dlt
 from pyspark.sql import functions as F

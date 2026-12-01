@@ -1,4 +1,3 @@
-# Databricks notebook source
 # Silver layer: typed, deduplicated, validated data.
 # Data quality rules use DLT expectations:
 #   expect            -> record violations, keep rows
