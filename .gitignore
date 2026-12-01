@@ -1,0 +1,18 @@
+# Secrets
+.env
+*.pem
+*.key
+databricks.yml.local
+
+# Data files (download separately, see data/README.md)
+data/*
+!data/.gitkeep
+!data/README.md
+
+# Python / OS / IDE
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.vscode/
+.idea/
