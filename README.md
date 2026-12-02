@@ -73,11 +73,17 @@ python3 scripts/split_orders_into_batches.py path/to/olist_orders_dataset.csv 3
 
 | After batch | Orders loaded | `fact_order_items` rows |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 (after full refresh) | 33,147 | 37,325 |
+| 2 (normal run) | 66,294 | 74,942 |
+| 3 (normal run) | 99,441 | 112,650 |
 
-(Table to be filled with measured values from real runs.)
+Final totals match the original single-file load (99,441 orders / 112,650 fact rows), so
+the incremental loads add up exactly to the full dataset.
+
+**Idempotency check:** before the demo, batch 1 was uploaded on top of the already-loaded
+full file. `bronze_orders` read ~33K rows, but `silver_orders` added 0 new rows because
+`dropDuplicates(["order_id"])` removed the repeats. Re-delivered files do not create duplicates
+in Silver.
 
 ## Roadmap
 
@@ -86,4 +92,5 @@ python3 scripts/split_orders_into_batches.py path/to/olist_orders_dataset.csv 3
 - [ ] SCD Type 2 on customers/sellers with simulated change batches (`APPLY CHANGES`)
 - [ ] Databricks Workflow job + schedule
 - [ ] Unit tests for transformation logic
-- [ ] Measured results (row counts, runtime, rows dropped by expectations)
+- [x] Measured incremental-load results (see above)
+- [ ] Rows dropped by expectations per rule
