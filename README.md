@@ -18,6 +18,16 @@ Delta Live Tables, built on the public Olist e-commerce dataset.
 | `kpi_monthly_revenue` | 23 (months) |
 | `kpi_delivery_performance_by_state` | 27 (states) |
 
+## Screenshots
+
+Pipeline graph (Bronze → Silver → Gold, all tables succeeded):
+
+![Pipeline graph](docs/pipeline-graph.png)
+
+Gold KPI query: delivery performance by state (`kpi_delivery_performance_by_state`):
+
+![KPI delivery by state](docs/kpi-delivery-by-state.png)
+
 ## Architecture
 
 ```
@@ -88,7 +98,7 @@ in Silver.
 ## Roadmap
 
 - [x] First successful run
-- [ ] Screenshots of pipeline graph in docs/
+- [x] Screenshots of pipeline graph and KPI results in docs/
 - [ ] SCD Type 2 on customers/sellers with simulated change batches (`APPLY CHANGES`)
 - [ ] Databricks Workflow job + schedule
 - [ ] Unit tests for transformation logic
