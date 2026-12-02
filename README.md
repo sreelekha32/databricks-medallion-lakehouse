@@ -61,6 +61,24 @@ tests/       pipeline logic tests (planned)
 Rules are declared as DLT expectations in `silver.py` and `gold.py`. Violations are recorded
 in the pipeline event log, which Project 2 (data quality framework) will build on.
 
+## Incremental ingestion demo
+
+`scripts/split_orders_into_batches.py` splits the orders file into 3 batches by purchase date
+(~33K orders each). Upload them one at a time into the orders folder of the volume and re-run
+the pipeline: Auto Loader reads only the new file, and `fact_order_items` grows with each batch.
+
+```
+python3 scripts/split_orders_into_batches.py path/to/olist_orders_dataset.csv 3
+```
+
+| After batch | Orders loaded | `fact_order_items` rows |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+
+(Table to be filled with measured values from real runs.)
+
 ## Roadmap
 
 - [x] First successful run
