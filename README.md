@@ -3,8 +3,20 @@
 An incremental Bronze → Silver → Gold pipeline on Databricks using Auto Loader and
 Delta Live Tables, built on the public Olist e-commerce dataset.
 
-> **Status:** code scaffolded, not yet run on a workspace. Results and screenshots will be
-> added after the first successful pipeline run.
+> **Status:** first full run succeeded on Databricks Free Edition (serverless, "Refresh all"):
+> 15 tables, 0 errors, 0 warnings, all expectations met.
+
+## First run results
+
+| Gold table | Rows |
+|---|---|
+| `dim_customer` | ~99K |
+| `dim_product` | ~33K |
+| `dim_seller` | ~3.1K |
+| `dim_date` | 634 |
+| `fact_order_items` | ~113K |
+| `kpi_monthly_revenue` | 23 (months) |
+| `kpi_delivery_performance_by_state` | 27 (states) |
 
 ## Architecture
 
@@ -51,7 +63,8 @@ in the pipeline event log, which Project 2 (data quality framework) will build o
 
 ## Roadmap
 
-- [ ] First successful run + screenshots
+- [x] First successful run
+- [ ] Screenshots of pipeline graph in docs/
 - [ ] SCD Type 2 on customers/sellers with simulated change batches (`APPLY CHANGES`)
 - [ ] Databricks Workflow job + schedule
 - [ ] Unit tests for transformation logic
