@@ -24,6 +24,22 @@ Pipeline graph (Bronze → Silver → Gold, all tables succeeded):
 
 ![Pipeline graph](docs/pipeline-graph.png)
 
+Run details: Auto Loader sources, streaming tables (Bronze/Silver) and materialized views (Gold):
+
+![Pipeline run details](docs/pipeline-run-details.png)
+
+All 19 tables with durations, output record counts and expectations (0 errors, 0 warnings):
+
+![Pipeline tables](docs/pipeline-tables.png)
+
+Data quality expectations on `silver_orders`: 99,441 rows written, 0 dropped:
+
+![Data quality expectations](docs/data-quality-expectations.png)
+
+Final counts after loading all three batches:
+
+![Final counts](docs/final-counts.png)
+
 Gold KPI query: delivery performance by state (`kpi_delivery_performance_by_state`):
 
 ![KPI delivery by state](docs/kpi-delivery-by-state.png)
@@ -103,4 +119,5 @@ in Silver.
 - [ ] Databricks Workflow job + schedule
 - [ ] Unit tests for transformation logic
 - [x] Measured incremental-load results (see above)
-- [ ] Rows dropped by expectations per rule
+- [x] `silver_orders` expectations: 99,441 written, 0 dropped (Olist orders are clean)
+- [ ] Check dropped rows on the other Silver tables
